@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estrategia Visual — Informe de Imagen Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f5f3ed;
+      --bg-card: #ffffff;
+      --bg-subtle: #efece3;
+      --border-light: rgba(17, 19, 24, 0.1);
+      --border-strong: rgba(17, 19, 24, 0.18);
+      --text-primary: #111318;
+      --text-secondary: #434957;
+      --text-muted: #6c7383;
+      --volt: #d9ff43;
+      --volt-ink: #365314;
+      --volt-bg: #f3fce4;
+      --volt-border: rgba(101, 163, 13, 0.4);
+      --amber: #f59e0b;
+      --amber-ink: #92400e;
+      --amber-bg: #fffbeb;
+      --amber-border: rgba(217, 119, 6, 0.3);
+      --slate: #64748b;
+      --slate-ink: #334155;
+      --slate-bg: #f1f5f9;
+      --slate-border: rgba(100, 116, 139, 0.25);
+      --crimson: #e11d48;
+      --crimson-ink: #9f1239;
+      --crimson-bg: #fff1f2;
+      --crimson-border: rgba(225, 29, 72, 0.25);
+      --cyan: #0284c7;
+      --cyan-bg: #e0f2fe;
+      --cyan-border: rgba(2, 132, 199, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .board {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 32px 40px;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .display { font-family: 'Syne', sans-serif; }
+
+    /* TOP BAR */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .title-area h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .title-area h1 span {
+      background: linear-gradient(180deg, transparent 58%, var(--volt) 58%);
+      padding: 0 4px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .pill-volt {
+      background: var(--volt);
+      color: #111318;
+      border: 1px solid rgba(17, 19, 24, 0.12);
+    }
+
+    .pill-outline {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-strong);
+    }
+
+    /* INFOGRAPHIC CHARTS ROW */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 18px rgba(17, 19, 24, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .chart-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+    }
+
+    .chart-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* DONUT LAYOUT */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .donut-legend {
+      display: grid;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .leg-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* MATRIX 2X2 */
+    .matrix-box {
+      position: relative;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    /* FILTER STRIP */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .btn-filter {
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-filter.active { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+    .btn-filter.active[data-priority="A"] { background: var(--volt); color: #111318; border-color: var(--volt-border); }
+    .btn-filter.active[data-priority="B"] { background: var(--amber); color: #111318; border-color: var(--amber-border); }
+    .btn-filter.active[data-priority="C"] { background: var(--slate); color: #fff; border-color: var(--slate); }
+
+    .select-moment {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* TIER SECTIONS */
+    .tier-block { margin-bottom: 18px; }
+
+    .tier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-radius: 10px 10px 0 0;
+      border: 1px solid var(--border-light);
+      border-bottom: none;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tier-A .tier-bar { background: var(--volt-bg); border-color: var(--volt-border); }
+    .tier-B .tier-bar { background: var(--amber-bg); border-color: var(--amber-border); }
+    .tier-C .tier-bar { background: var(--slate-bg); border-color: var(--slate-border); }
+
+    .tier-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-right: 8px;
+    }
+    .tier-A .tier-pill { background: var(--volt); color: #111318; }
+    .tier-B .tier-pill { background: var(--amber); color: #111318; }
+    .tier-C .tier-pill { background: var(--slate); color: #fff; }
+
+    .cards-grid {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 0 0 12px 12px;
+    }
+
+    .tier-A .cards-grid { grid-template-columns: repeat(2, 1fr); border-color: var(--volt-border); }
+    .tier-B .cards-grid { grid-template-columns: repeat(4, 1fr); border-color: var(--amber-border); }
+    .tier-C .cards-grid { grid-template-columns: repeat(3, 1fr); border-color: var(--slate-border); }
+
+    .seg-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .seg-card:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      box-shadow: 0 5px 14px rgba(17, 19, 24, 0.06);
+    }
+
+    .tier-A .seg-card {
+      background: #fbfef6;
+      border-color: var(--volt-border);
+      padding: 15px 16px;
+    }
+
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tier-A .icon-box { background: var(--volt); color: #111318; width: 40px; height: 40px; }
+    .tier-B .icon-box { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-border); }
+    .tier-C .icon-box { background: var(--slate-bg); color: var(--slate-ink); border: 1px solid var(--slate-border); }
+
+    .seg-meta {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .seg-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .tier-A .seg-title { font-size: 15px; }
+
+    .seg-solve {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .tier-A .seg-solve { color: var(--volt-ink); }
+
+    /* BOTTOM INFOGRAPHICS: CHANNELS + RED LINES */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(17, 19, 24, 0.03);
+    }
+
+    .panel-red {
+      background: linear-gradient(160deg, var(--crimson-bg) 0%, #ffffff 70%);
+      border-color: var(--crimson-border);
+    }
+
+    .mini-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .channel-tile {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .channel-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border: 1px solid var(--cyan-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .channel-name { font-size: 13px; font-weight: 800; }
+    .channel-who { font-size: 11px; color: var(--text-secondary); }
+    .channel-rule {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--volt-ink);
+      background: var(--volt-bg);
+      padding: 4px 7px;
+      border-radius: 6px;
+      margin-top: auto;
+    }
+
+    .red-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .red-tile {
+      background: #fff;
+      border: 1px solid var(--crimson-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .red-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--crimson-bg);
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .red-title { font-size: 13px; font-weight: 800; color: var(--crimson-ink); }
+    .red-sub { font-size: 11px; color: var(--text-secondary); }
+
+    /* TIMELINE INFOGRAPHIC */
+    .timeline {
+      margin-top: 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+
+    .t-step {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .t-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: var(--volt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .t-title { font-size: 13px; font-weight: 800; }
+    .t-sub { font-size: 11px; color: var(--text-secondary); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .charts-grid, .split-grid, .timeline { grid-template-columns: 1fr; }
+      .tier-A .cards-grid, .tier-B .cards-grid, .tier-C .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .mini-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .tier-A .cards-grid, .tier-B .cards-grid, .tier-C .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <!-- COMPACT HEADER -->
+    <header class="top-header">
+      <div class="title-area">
+        <div class="badge-row">
+          <span class="pill pill-volt">Plan de Ataque · Informe de Imagen</span>
+          <span class="pill pill-outline mono">0 demanda comprobada · Criterio inicial</span>
+        </div>
+        <h1>Atacar <span>2 nichos primero</span>, no 16 a la vez.</h1>
+      </div>
+    </header>
+
+    <!-- INFOGRAPHIC CHARTS ROW -->
+    <section class="charts-grid">
+      <!-- CHART 1: DONUT -->
+      <div class="chart-card">
+        <div class="chart-head">
+          <div class="chart-title">Embudo de Prioridad</div>
+          <div class="chart-sub mono">16 Perfiles</div>
+        </div>
+        <div class="donut-wrap">
+          <svg width="136" height="136" viewBox="0 0 120 120" aria-label="Distribución de prioridades">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#efece3" stroke-width="18" />
+            <!-- C: 6/16 = 37.5% -> 108.4 of 289 -->
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#64748b" stroke-width="18"
+              stroke-dasharray="108.4 289" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+            <!-- B: 8/16 = 50% -> 144.5 of 289 -->
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#f59e0b" stroke-width="18"
+              stroke-dasharray="144.5 289" stroke-dashoffset="-108.4" transform="rotate(-90 60 60)" />
+            <!-- A: 2/16 = 12.5% -> 36.1 of 289 -->
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#84cc16" stroke-width="20"
+              stroke-dasharray="36.1 289" stroke-dashoffset="-252.9" transform="rotate(-90 60 60)" />
+            <text x="60" y="57" text-anchor="middle" font-family="Syne" font-size="22" font-weight="800" fill="#111318">16</text>
+            <text x="60" y="72" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#6c7383">GRUPOS</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="leg-item" style="background: var(--volt-bg); border-color: var(--volt-border);">
+              <span class="leg-left"><span class="dot" style="background:#84cc16;"></span>A · Probar primero</span>
+              <span class="mono" style="color:var(--volt-ink);">2 (12.5%)</span>
+            </div>
+            <div class="leg-item" style="background: var(--amber-bg); border-color: var(--amber-border);">
+              <span class="leg-left"><span class="dot" style="background:#f59e0b;"></span>B · Ola 2</span>
+              <span class="mono" style="color:var(--amber-ink);">8 (50%)</span>
+            </div>
+            <div class="leg-item" style="background: var(--slate-bg); border-color: var(--slate-border);">
+              <span class="leg-left"><span class="dot" style="background:#64748b;"></span>C · Congelar</span>
+              <span class="mono" style="color:var(--slate-ink);">6 (37.5%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART 2: 2x2 MATRIX SVG -->
+      <div class="chart-card">
+        <div class="chart-head">
+          <div class="chart-title">Matriz: Urgencia vs. Rentabilidad</div>
+          <div class="chart-sub mono">Por qué empezar por A</div>
+        </div>
+        <div class="matrix-box">
+          <svg viewBox="0 0 540 165" width="100%" height="165" aria-label="Matriz de decisión">
+            <!-- Quadrant backgrounds -->
+            <rect x="30" y="8" width="245" height="68" rx="6" fill="#fffbeb" opacity="0.7" />
+            <rect x="280" y="8" width="250" height="68" rx="6" fill="#f3fce4" stroke="#84cc16" stroke-width="1.2" />
+            <rect x="30" y="80" width="245" height="66" rx="6" fill="#f1f5f9" opacity="0.8" />
+            <rect x="280" y="80" width="250" height="66" rx="6" fill="#fffbeb" opacity="0.7" />
+
+            <!-- Axes -->
+            <line x1="28" y1="78" x2="532" y2="78" stroke="#cbd5e1" stroke-dasharray="4 3" />
+            <line x1="277" y1="6" x2="277" y2="148" stroke="#cbd5e1" stroke-dasharray="4 3" />
+
+            <!-- Axis Labels -->
+            <text x="14" y="80" transform="rotate(-90 14 80)" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#64748b">URGENCIA ▲</text>
+            <text x="280" y="160" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#64748b">RETORNO / RENTABILIDAD ▶</text>
+
+            <!-- Quadrant Titles -->
+            <text x="522" y="21" text-anchor="end" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#365314">FOCO INICIAL (A)</text>
+            <text x="38" y="138" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#475569">CONGELAR (C)</text>
+
+            <!-- Priority A Dots -->
+            <circle cx="400" cy="40" r="8" fill="#d9ff43" stroke="#365314" stroke-width="2" />
+            <text x="413" y="43" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#111318">Entrevista / Empleo</text>
+
+            <circle cx="345" cy="58" r="8" fill="#d9ff43" stroke="#365314" stroke-width="2" />
+            <text x="358" y="61" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#111318">Ascenso / Cargo</text>
+
+            <!-- Priority B Dots -->
+            <circle cx="165" cy="36" r="5" fill="#f59e0b" />
+            <text x="174" y="39" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" fill="#78350f">Eventos / Citas</text>
+
+            <circle cx="340" cy="105" r="5" fill="#f59e0b" />
+            <text x="349" y="108" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" fill="#78350f">Consultores / Creadores</text>
+
+            <circle cx="320" cy="128" r="5" fill="#f59e0b" />
+            <text x="329" y="131" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" fill="#78350f">Posparto / Peso / Clóset</text>
+
+            <!-- Priority C Dots -->
+            <circle cx="105" cy="102" r="4.5" fill="#64748b" />
+            <text x="113" y="105" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="600" fill="#334155">Embarazo / Edad / Fotos</text>
+
+            <circle cx="80" cy="122" r="4.5" fill="#64748b" />
+            <text x="88" y="125" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="600" fill="#334155">Mudanza / Jubilados</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERS -->
+    <div class="controls">
+      <div class="filter-group">
+        <button class="btn-filter active" data-priority="ALL">Todos (16)</button>
+        <button class="btn-filter" data-priority="A">🔥 A · Primero (2)</button>
+        <button class="btn-filter" data-priority="B">⚡ B · Después (8)</button>
+        <button class="btn-filter" data-priority="C">🧊 C · Congelar (6)</button>
+      </div>
+      <select id="momentFilter" class="select-moment">
+        <option value="ALL">Momento: Todos</option>
+        <option value="Trabajo">Trabajo (4)</option>
+        <option value="Relaciones">Relaciones (2)</option>
+        <option value="Cambios del cuerpo">Cuerpo (4)</option>
+        <option value="Eventos">Eventos (2)</option>
+        <option value="Otros cambios">Otros (2)</option>
+        <option value="Compras">Compras (2)</option>
+      </select>
+    </div>
+
+    <!-- TIER A -->
+    <section class="tier-block tier-A">
+      <div class="tier-bar">
+        <div><span class="tier-pill">A</span>Probar Primero</div>
+        <span class="mono" style="font-size:11px; color:var(--volt-ink);">Urgencia + Pago</span>
+      </div>
+      <div class="cards-grid">
+        <article class="seg-card" data-priority="A" data-moment="Trabajo">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Trabajo · A</div>
+            <div class="seg-title">Busca empleo / 1er empleo</div>
+            <div class="seg-solve">→ Qué ponerse en entrevista</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="A" data-moment="Trabajo">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Trabajo · A</div>
+            <div class="seg-title">Busca ascenso / estrena cargo</div>
+            <div class="seg-solve">→ Verse acorde al nuevo nivel</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TIER B -->
+    <section class="tier-block tier-B">
+      <div class="tier-bar">
+        <div><span class="tier-pill">B</span>Ola 2 (Después)</div>
+        <span class="mono" style="font-size:11px; color:var(--amber-ink);">8 perfiles</span>
+      </div>
+      <div class="cards-grid">
+        <article class="seg-card" data-priority="B" data-moment="Trabajo">
+          <div class="icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Trabajo</div>
+            <div class="seg-title">Consultores y vendedores</div>
+            <div class="seg-solve">→ Confianza al cliente</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="B" data-moment="Trabajo">
+          <div class="icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Trabajo</div>
+            <div class="seg-title">Creadores y docentes</div>
+            <div class="seg-solve">→ Bien en cámara / público</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="B" data-moment="Relaciones">
+          <div class="icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Relaciones</div>
+            <div class="seg-title">Citas y apps</div>
+            <div class="seg-solve">→ Fotos y ropa para cita</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="B" data-moment="Relaciones">
+          <div class="icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Relaciones</div>
+            <div class="seg-title">Separados / divorciados</div>
+            <div class="seg-solve">→ Renovar imagen</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="B" data-moment="Cambios del cuerpo">
+          <div class="icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Cuerpo</div>
+            <div class="seg-title">Mujeres en posparto</div>
+            <div class="seg-solve">→ Sentirse cómodas</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="B" data-moment="Cambios del cuerpo">
+          <div class="icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18"/><path d="m8 7 4-4 4 4"/><path d="m8 17 4 4 4-4"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Cuerpo</div>
+            <div class="seg-title">Cambios de peso</div>
+            <div class="seg-solve">→ Qué les queda ahora</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="B" data-moment="Eventos">
+          <div class="icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Eventos</div>
+            <div class="seg-title">Bodas y graduaciones</div>
+            <div class="seg-solve">→ Look para una fecha</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="B" data-moment="Compras">
+          <div class="icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Compras</div>
+            <div class="seg-title">Clóset lleno sin qué usar</div>
+            <div class="seg-solve">→ Combinar y comprar bien</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TIER C -->
+    <section class="tier-block tier-C">
+      <div class="tier-bar">
+        <div><span class="tier-pill">C</span>Congelar (Difícil / Baja Rentabilidad)</div>
+        <span class="mono" style="font-size:11px; color:var(--slate-ink);">6 perfiles</span>
+      </div>
+      <div class="cards-grid">
+        <article class="seg-card" data-priority="C" data-moment="Cambios del cuerpo">
+          <div class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Cuerpo</div>
+            <div class="seg-title">Embarazadas</div>
+            <div class="seg-solve">→ Vestirse en cambios</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="C" data-moment="Cambios del cuerpo">
+          <div class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Cuerpo</div>
+            <div class="seg-title">Canas / caída de pelo</div>
+            <div class="seg-solve">→ Corte y colores</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="C" data-moment="Eventos">
+          <div class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Eventos</div>
+            <div class="seg-title">Sesión de fotos</div>
+            <div class="seg-solve">→ Colores y prendas</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="C" data-moment="Otros cambios">
+          <div class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Otros</div>
+            <div class="seg-title">Mudanza de ciudad/país</div>
+            <div class="seg-solve">→ Otro clima y estilo</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="C" data-moment="Otros cambios">
+          <div class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Otros</div>
+            <div class="seg-title">Jubilados</div>
+            <div class="seg-solve">→ Nueva rutina</div>
+          </div>
+        </article>
+
+        <article class="seg-card" data-priority="C" data-moment="Compras">
+          <div class="icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>
+          </div>
+          <div>
+            <div class="seg-meta">Compras</div>
+            <div class="seg-title">Renovar estilo</div>
+            <div class="seg-solve">→ Saber qué comprar</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHANNELS & RED LINES -->
+    <section class="split-grid">
+      <div class="panel">
+        <div class="chart-head" style="margin-bottom:4px;">
+          <div class="chart-title">Compradores ≠ Usuario</div>
+          <span class="mono" style="font-size:11px; color:var(--cyan);">3 MOTORES</span>
+        </div>
+        <div class="mini-grid-3">
+          <div class="channel-tile">
+            <div class="channel-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+            </div>
+            <div class="channel-name">Regalo (Bono)</div>
+            <div class="channel-who">Parejas, hijos, amigas</div>
+            <div class="channel-rule">No sonar a "necesitas arreglarte"</div>
+          </div>
+
+          <div class="channel-tile">
+            <div class="channel-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/></svg>
+            </div>
+            <div class="channel-name">Empresas (B2B)</div>
+            <div class="channel-who">Ventas, servicio, outplacement</div>
+            <div class="channel-rule">Otra venta: contrato y atención</div>
+          </div>
+
+          <div class="channel-tile">
+            <div class="channel-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <div class="channel-name">Aliados</div>
+            <div class="channel-who">Universidades, fotógrafos, bodas, empleo</div>
+            <div class="channel-rule">Ofrecen el informe a su público</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-red">
+        <div class="chart-head" style="margin-bottom:4px;">
+          <div class="chart-title">Línea Roja (No vender)</div>
+          <span class="mono" style="font-size:11px; color:var(--crimson);">2 LÍMITES</span>
+        </div>
+        <div class="red-stack">
+          <div class="red-tile">
+            <div class="red-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            </div>
+            <div>
+              <div class="red-title">Menores de edad</div>
+              <div class="red-sub">Tratar sus fotos exige requisitos legales extra.</div>
+            </div>
+          </div>
+
+          <div class="red-tile">
+            <div class="red-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="red-title">Atención médica / psicológica</div>
+              <div class="red-sub">No trata depresión ni problemas con el cuerpo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 90-DAY STEPPER -->
+    <section class="timeline">
+      <div class="t-step">
+        <div class="t-num">01</div>
+        <div>
+          <div class="t-title">Semanas 1–4 · Validar A</div>
+          <div class="t-sub">Testear solo Entrevista + Ascenso</div>
+        </div>
+      </div>
+      <div class="t-step">
+        <div class="t-num">02</div>
+        <div>
+          <div class="t-title">Mes 2 · Aliados + Ola B</div>
+          <div class="t-sub">Portales de empleo + universidades</div>
+        </div>
+      </div>
+      <div class="t-step">
+        <div class="t-num">03</div>
+        <div>
+          <div class="t-title">Mes 3+ · B2B y Bonos</div>
+          <div class="t-sub">Outplacement + Regalos sin fricción</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const prioButtons = document.querySelectorAll('.btn-filter[data-priority]');
+    const momentSelect = document.getElementById('momentFilter');
+    const tiers = document.querySelectorAll('.tier-block');
+    const cards = document.querySelectorAll('.seg-card');
+
+    let currentPrio = 'ALL';
+    let currentMoment = 'ALL';
+
+    function applyFilters() {
+      cards.forEach((card) => {
+        const p = card.getAttribute('data-priority');
+        const m = card.getAttribute('data-moment');
+        const matchP = currentPrio === 'ALL' || p === currentPrio;
+        const matchM = currentMoment === 'ALL' || m === currentMoment;
+        card.classList.toggle('hidden', !(matchP && matchM));
+      });
+
+      tiers.forEach((tier) => {
+        const visibleCards = tier.querySelectorAll('.seg-card:not(.hidden)').length;
+        tier.classList.toggle('hidden', visibleCards === 0);
+      });
+    }
+
+    prioButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        prioButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPrio = btn.getAttribute('data-priority');
+        applyFilters();
+      });
+    });
+
+    momentSelect.addEventListener('change', (e) => {
+      currentMoment = e.target.value;
+      applyFilters();
+    });
+  </script>
+</body>
+</html>
